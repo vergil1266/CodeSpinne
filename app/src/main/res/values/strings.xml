@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CodeSpinne</string>
+    <string name="hud_state">CODESPINNE · bereit</string>
+    <string name="hud_stats">0 seiten · 0 links · 0 wörter</string>
+    <string name="log_hint">» spinne sitzt im netz · tippe START</string>
+    <string name="btn_start">START</string>
+    <string name="btn_pause">PAUSE</string>
+    <string name="btn_hunt">NEU</string>
+    <string name="btn_beute">BEUTE</string>
+    <string name="btn_tempo">TEMPO</string>
+    <string name="btn_spiders_on">SPINNEN AN</string>
+    <string name="btn_spiders_off">SPINNEN AUS</string>
+    <string name="btn_privacy">PRIVAT</string>
+    <string name="beute_title">BEUTE · gesammelte Seiten</string>
+    <string name="beute_empty">Noch keine Beute. Die Spinne muss erst jagen.</string>
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_share">TEILEN</string>
+    <string name="share_subject">CodeSpinne – Beute</string>
+    <string name="drag_hint">Spinne gepackt – mit dem Finger ziehen, um sie zu versetzen</string>
+    <string name="privacy_title">PRIVAT · Tracking-Schutz</string>
+    <string name="privacy_body">Tracker und Werbenetzwerke sind blockiert.\n\n· Drittanbieter-Cookies: aus\n· Nur HTTPS, kein unverschlüsselter Traffic\n· Do Not Track + Global Privacy Control: aktiv\n· Kein Platten-Cache, jede Seite wird frisch geladen\n· Cookies, Verlauf, Formulardaten und Cache werden beim Verlassen der App gelöscht\n· Berechtigungen: nur Internet\n· Keine Konten, keine Analyse, keine Werbung\n\nIn dieser Sitzung blockierte Tracker-Anfragen: %1$d</string>
+    <string name="privacy_wipe">JETZT LÖSCHEN</string>
+    <string name="privacy_ok">OK</string>
+    <string name="privacy_wiped">Browserdaten gelöscht · Cookies, Verlauf und Cache sind weg.</string>
+</resources>

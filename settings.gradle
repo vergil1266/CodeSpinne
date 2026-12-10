@@ -1,0 +1,27 @@
+// Settings for the CodeSpinne Android build.
+//
+// The project is a classic multi-module Gradle layout with a single ':app'
+// module. Repositories are declared centrally here so every module resolves
+// plugins and dependencies from the same sources.
+
+pluginManagement {
+    repositories {
+        // Android Gradle Plugin is only published on Google's Maven repository.
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    // Modules must not declare their own repositories; everything is resolved
+    // through the repositories configured below.
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'CodeSpinne'
+include ':app'

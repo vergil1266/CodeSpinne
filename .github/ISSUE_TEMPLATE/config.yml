@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/vergil1266/CodeSpinne/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.
+  - name: Questions and showcase
+    url: https://github.com/vergil1266/CodeSpinne/discussions
+    about: Ask questions or show your spiders here (if discussions are enabled).

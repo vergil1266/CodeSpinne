@@ -1,0 +1,87 @@
+// Application module of the CodeSpinne crawler.
+//
+// The app only uses the Android framework (android.*) and org.json, both of
+// which are provided by the platform, so no runtime dependencies are declared.
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'de.codespinne.app'
+    compileSdk 35
+    // Pinned so the build uses the same toolchain as the rest of the project
+    // instead of letting the plugin pick its own default revision.
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'de.codespinne.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Deliberately no signingConfig: release builds stay unsigned and
+            // "assembleRelease" works without a keystore being present.
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+// ---------------------------------------------------------------------------
+// JVM self-test
+// ---------------------------------------------------------------------------
+// tests/SelfTest.java is a plain main() class with its own tiny test runner
+// (no JUnit). It exercises the Android-free helper classes CrawlUtil,
+// RobotsRules and PayloadParser, which is why it can run on the desktop JVM.
+
+configurations {
+    // org.json is part of the Android framework at runtime, but not part of the
+    // JDK, so the desktop test needs a real implementation on its classpath.
+    selfTestImplementation {
+        canBeConsumed = false
+        canBeResolved = true
+    }
+}
+
+dependencies {
+    selfTestImplementation 'org.json:json:20240303'
+}
+
+// Compile the harness against the classes the Android build already produced
+// for the debug variant; this reuses the real R class and the real sources.
+tasks.register('compileSelfTest', JavaCompile) {
+    group = 'verification'
+    description = 'Compiles the JVM self-test harness from tests/.'
+
+    dependsOn tasks.named('compileDebugJavaWithJavac')
+
+    source = fileTree('../tests') {
+        include '**/*.java'
+    }
+    classpath = files(tasks.named('compileDebugJavaWithJavac').flatMap { it.destinationDirectory }) +
+            configurations.selfTestImplementation
+    destinationDirectory = layout.buildDirectory.dir('selfTest/classes')
+    options.encoding = 'UTF-8'
+    options.release = 11
+}
+
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs the CodeSpinne JVM self-test (plain Java test runner).'
+
+    dependsOn 'compileSelfTest'
+
+    classpath = files(layout.buildDirectory.dir('selfTest/classes')) +
+            files(tasks.named('compileDebugJavaWithJavac').flatMap { it.destinationDirectory }) +
+            configurations.selfTestImplementation
+    mainClass = 'de.codespinne.app.SelfTest'
+}

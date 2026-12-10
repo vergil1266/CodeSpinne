@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+app/build/
+local.properties
+captures/
+.cxx/
+.ExternalNativeBuild/
+
+# Artefakte des manuellen Build-Skripts (build-apk.ps1)
+dist/
+.signing/
+
+# IDE und Betriebssystem
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+.DS_Store

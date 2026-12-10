@@ -1,0 +1,70 @@
+name: Bug report
+description: Something is broken or does not behave as described
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please keep in mind that CodeSpinne
+        is a toy project maintained in spare time — a clear, reproducible report helps a lot.
+
+  - type: input
+    id: version
+    attributes:
+      label: CodeSpinne version
+      description: From the release page or the APK file name
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: "Samsung Galaxy A35, Android 15"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened?
+      description: Screenshots or a short screen recording are very welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Drag a spider to the top left
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logcat
+    attributes:
+      label: logcat (optional)
+      description: Output of `adb logcat -s CodeSpinne` around the problem.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report contains no personal data (e.g. browsing history).
+          required: true

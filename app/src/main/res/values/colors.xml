@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF070B09</color>
+    <color name="panel">#F20A120E</color>
+    <color name="neon">#FF46F59B</color>
+    <color name="neon_dim">#FF2C8F5F</color>
+    <color name="ink">#FFD6FFE8</color>
+    <color name="ink_dim">#FF8FBFA6</color>
+    <color name="magenta">#FFFF4FA3</color>
+    <color name="icon_bg">#FF07120C</color>
+</resources>

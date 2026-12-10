@@ -1,0 +1,44 @@
+name: Feature idea
+description: An idea that fits the toy — graphics, crawling behavior, privacy, UX
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CodeSpinne is a toy, not a tool. Ideas are welcome as long as they keep it
+        playful, privacy-friendly and dependency-free.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should CodeSpinne do differently?
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it fit the project?
+      description: How does it make the toy more fun, more beautiful or more private?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Anything you tried or thought about?
+
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Project invariants
+      options:
+        - label: The idea does not require new runtime dependencies.
+          required: false
+        - label: The idea does not add tracking, analytics or new permissions.
+          required: false
+        - label: The idea does not turn the project into a bulk scraper or anonymity tool.
+          required: false

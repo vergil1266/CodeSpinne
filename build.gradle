@@ -1,0 +1,15 @@
+// Top-level build file for the CodeSpinne Android app.
+//
+// CodeSpinne is a framework-only app: it has no AndroidX, Material or Kotlin
+// dependencies and only uses the Android framework plus org.json (which ships
+// with the platform). This build therefore only wires up the Android Gradle
+// Plugin; all module specific settings live in app/build.gradle.
+
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
+
+// Convenience task so that "gradlew clean" also removes the root build output.
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
